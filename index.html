@@ -350,6 +350,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .price-card .tier h3{font-size:20px}
 .price{font:600 40px/1 var(--font);letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
 .price-note{margin:-4px 0 4px;font-size:14px;color:var(--ink-3)}
+/* free-trial line under the price: a gold tag so it gets noticed */
+.price-note.trial{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:7px 14px;border-radius:999px;font:600 15px/1.2 var(--font);color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.price-note.trial::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .btn.btn-sm{height:36px;padding:0 14px}
 .price small{font:400 15px/1 var(--font);color:var(--ink-3);letter-spacing:0;margin-left:6px}
 .feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
@@ -728,8 +731,8 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
     <div class="price-card glass">
       <div class="tier">
         <div style="display:flex;align-items:center;gap:10px"><h3>Basic</h3><span class="pill">Available at launch</span></div>
-        <div class="price">$120<small>CAD / month</small></div>
-        <p class="price-note">For the first group of users.</p>
+        <div class="price">C$149<small>/ month</small></div>
+        <p class="price-note trial">First 7 days on us</p>
         <a class="btn btn-sm" href="#early">Get early access</a>
       </div>
       <ul class="feat">
@@ -742,7 +745,7 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
         <li>Log calls, meetings and emails, linked to people and parcels</li>
         <li>Export results, tables and communications to Excel or CSV, and drafts to Word or PDF</li>
         <li>Cadex remembers each project’s details, and your preferences across all of them</li>
-        <li>25 GB of project storage and standard monthly usage</li>
+        <li>Includes 25 GB of project storage and standard monthly usage</li>
       </ul>
     </div>
   </div>
