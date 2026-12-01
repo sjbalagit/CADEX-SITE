@@ -91,7 +91,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:10px;border:0;
   background:var(--btn);color:var(--btn-ink);font:600 15px/1 var(--font);text-decoration:none;cursor:pointer;transition:background .2s}
 .btn:hover{background:var(--btn-hover)}
-.pill{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;font:500 13px/1 var(--font);color:var(--ink-2);background:var(--glass);border:1px solid var(--glass-line)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 12px;text-box:trim-both cap alphabetic;border-radius:999px;font:500 13px/1 var(--font);color:var(--ink-2);background:var(--glass);border:1px solid var(--glass-line)}
 .pill .i{width:14px;height:14px;color:var(--accent)}
 
 /* header: just the mark and the one action */
@@ -350,9 +350,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .price-card .tier h3{font-size:20px}
 .price{font:600 40px/1 var(--font);letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
 .price-note{margin:-4px 0 4px;font-size:14px;color:var(--ink-3)}
-/* free-trial line under the price: a gold tag so it gets noticed */
-.price-note.trial{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:7px 14px;border-radius:999px;font:600 15px/1.2 var(--font);color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
-.price-note.trial::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+@supports not (text-box:trim-both cap alphabetic){.pill{padding-top:1px}}
+/* early-access perk strip across the top of the price card */
+.perk-strip{grid-column:1/-1;margin:calc(-1*clamp(24px,3.4vw,40px)) calc(-1*clamp(24px,3.4vw,40px)) 0;padding:14px clamp(24px,3.4vw,40px);border-radius:22px 22px 0 0;
+  background:color-mix(in srgb,var(--accent) 16%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);font:500 16px/1.4 var(--font);color:var(--ink)}
+.perk-strip b{color:var(--accent);font-weight:600}
+@media (max-width:560px){.perk-strip{margin:-20px -20px 0;padding:12px 20px;font-size:15px}}
 .btn.btn-sm{height:36px;padding:0 14px}
 .price small{font:400 15px/1 var(--font);color:var(--ink-3);letter-spacing:0;margin-left:6px}
 .feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
@@ -729,10 +732,10 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
     <span class="eyebrow">Pricing</span>
     <h2 class="h2">One plan to start with.</h2>
     <div class="price-card glass">
+      <p class="perk-strip"><b>Early access perk:</b> your first 7 days are free</p>
       <div class="tier">
-        <div style="display:flex;align-items:center;gap:10px"><h3>Basic</h3><span class="pill">Available at launch</span></div>
+        <h3>Basic</h3>
         <div class="price">C$149<small>/ month</small></div>
-        <p class="price-note trial">First 7 days on us</p>
         <a class="btn btn-sm" href="#early">Get early access</a>
       </div>
       <ul class="feat">
