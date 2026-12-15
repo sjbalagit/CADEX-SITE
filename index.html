@@ -345,7 +345,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* pricing */
 .pricing{padding-block:var(--gap) calc(var(--gap) * 1.25)}
-.price-card{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3.4vw,40px);border-radius:22px;margin-top:clamp(32px,4vw,48px)}
+.price-card{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3.4vw,40px);border-radius:22px;margin-top:clamp(32px,4vw,48px)}
 .price-card .tier{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .price-card .tier h3{font-size:20px}
 .price{font:600 40px/1 var(--font);letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
@@ -357,15 +357,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .perk-strip b{color:var(--accent);font-weight:600}
 @media (max-width:560px){.perk-strip{margin:-20px -20px 0;padding:12px 20px;font-size:15px}}
 /* founding pricing */
-.tier .price-for{margin:-4px 0 0;font:500 16px/1.35 var(--font);color:var(--ink)}
-.tier .price-then{margin:0;font:400 15px/1.35 var(--font);color:var(--ink-2)}
-.tier .price-tax{margin:0 0 6px;font:400 13px/1.35 var(--font);color:var(--ink-3)}
+.tier .pv{display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin-bottom:6px}
+.tier .price-sum{margin:0;font:400 15px/1.45 var(--font);color:var(--ink-2);max-width:27ch}
+.tier .price .was{font:500 22px/1 var(--font);color:var(--ink-3);margin-right:10px;letter-spacing:-0.01em;vertical-align:4px;text-decoration-thickness:1.5px}
+.tier .pv .price small{white-space:nowrap}
+/* coming soon: one grouped row under the list */
+.soon-row{display:flex;grid-column:2;margin:calc(10px - clamp(24px,4vw,56px)) 0 0;padding-top:16px;border-top:1px solid var(--line);font:400 14px/1.5 var(--font);color:var(--ink-2);gap:10px;align-items:baseline}
+.soon-row .soon{margin:0;flex:0 0 auto}
+@media (max-width:900px){.soon-row{grid-column:1;flex-wrap:wrap}}
+/* strip: Cadex mark (star twinkles, gold dot a little smaller and closer than in the header logo) */
+.perk-strip{display:flex;align-items:center;gap:12px}
+.perk-strip .spark{flex:0 0 auto;width:28px;height:28px;margin:-3px 0;color:var(--accent);overflow:visible}
+.perk-strip .spark .star{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+.perk-strip .spark .dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;transform:translate(-1.2px,-1.2px) scale(.75)}
+@keyframes twinkle{0%,70%,100%{transform:scale(1) rotate(0);opacity:1}78%{transform:scale(1.28) rotate(45deg);opacity:1}86%{transform:scale(.86) rotate(90deg);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.perk-strip .spark .star{animation:none}}
+@media (max-width:560px){.perk-strip{gap:10px;align-items:flex-start}.perk-strip .spark{width:26px;height:26px;margin:-3px 0 0}}
 .soon{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:6px;border-radius:999px;text-box:trim-both cap alphabetic;font:600 10.5px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;vertical-align:1px;
   color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)}
 @supports not (text-box:trim-both cap alphabetic){.soon{padding-top:1px}}
 /* early-access line above the plan card */
 .ea-line{margin:18px 0 0;font:400 17px/1.5 var(--font);color:var(--ink-2);max-width:60ch}
-@media (max-width:560px){.ea-line{font-size:15px}.tier .price-for{font-size:15px}}
+@media (max-width:560px){.ea-line{font-size:15px}}
 .btn.btn-sm{height:36px;padding:0 14px}
 .price small{font:400 15px/1 var(--font);color:var(--ink-3);letter-spacing:0;margin-left:6px}
 .feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
@@ -743,13 +756,13 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
     <h2 class="h2">One plan to start with.</h2>
     <p class="ea-line">Cadex is in early access. Some features are rolling out over the coming weeks.</p>
     <div class="price-card glass">
-      <p class="perk-strip"><b>7 days free trial</b></p>
+      <p class="perk-strip"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(2.6 2.8) scale(0.8)"><g class="star"><path d="M11 2 13.1 8.9 18.5 11 13.1 13.1 11 20 8.9 13.1 3.5 11 8.9 8.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 2 13.1 8.9 11 11ZM18.5 11 13.1 13.1 11 11ZM11 20 8.9 13.1 11 11ZM3.5 11 8.9 8.9 11 11Z" fill="currentColor"/></g></g><rect class="dot" x="16.6" y="16.6" width="3.8" height="3.8" rx="0.5" fill="#D6906F"/></svg><span><b>Try Cadex free for 7 days.</b> Bring a real project and see what it can do.</span></p>
       <div class="tier">
         <h3>Basic</h3>
-        <div class="price">C$99<small>/ month</small></div>
-        <p class="price-for">for your first 6 months</p>
-        <p class="price-then">then C$149 / month</p>
-        <p class="price-tax">Plus taxes</p>
+        <div class="pv">
+          <div class="price"><s class="was">C$149</s>C$99<small>/ month + tax</small></div>
+          <p class="price-sum">Founding price for your first 6 months.</p>
+        </div>
         <a class="btn btn-sm" href="#early">Get early access</a>
       </div>
       <ul class="feat">
@@ -757,13 +770,14 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
         <li>Built-in library of official map layers, legislation, policies and guidelines for BC, Alberta and federal government</li>
         <li>Ask anything about your project, get answers with sources</li>
         <li>Ask for spatial analysis and see the results on the map</li>
-        <li><span>Ready-made workflows for overlap and crossings checks, buffers and proximity, and constraints screening. Paperwork workflows <span class="soon">Coming soon</span></span></li>
-        <li><span>Draw on the map and export layers as KMZ or Shapefile. Shape editing and GeoJSON export <span class="soon">Coming soon</span></span></li>
+        <li><span>Ready-made workflows for overlap and crossings checks, buffers and proximity, and constraints screening</span></li>
+        <li><span>Draw on the map and export layers as KMZ or Shapefile</span></li>
         <li>Log calls, meetings and emails, linked to people and parcels</li>
-        <li><span>Export results to Excel or CSV, and drafts to Word or PDF. Communications export <span class="soon">Coming soon</span></span></li>
+        <li><span>Export results to Excel or CSV, and drafts to Word or PDF</span></li>
         <li>Cadex remembers each project’s details, and your preferences across all of them</li>
         <li>Includes 25 GB of project storage and standard monthly usage</li>
       </ul>
+      <p class="soon-row"><span class="soon">Coming soon</span><span>Paperwork workflows · Shape editing and GeoJSON export · Communications export</span></p>
     </div>
   </div>
 </section>
@@ -778,7 +792,7 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
     <div class="early" id="early" data-endpoint="https://script.google.com/macros/s/AKfycbyBcbWQqCDYZlUrBkjJ34SB18j8EQN1XmjPRxTRNm0NNZVyphH8knY2CgthmSXX4RjGLQ/exec">
       <div class="early-step" data-step="1">
         <h3>Get early access</h3>
-        <p class="early-sub">Cadex is opening to a small first group. Founding members pay C$99 a month for their first 6 months. Leave your email and we’ll be in touch when Cadex is ready for your project.</p>
+        <p class="early-sub">Be one of the first and lock in C$99 a month for your first 6 months.</p>
         <form class="early-form" id="early-form" novalidate>
           <label class="vh" for="early-email">Work email</label>
           <input class="inp" id="early-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
