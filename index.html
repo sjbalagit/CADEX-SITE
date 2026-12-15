@@ -356,6 +356,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   background:color-mix(in srgb,var(--accent) 16%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);font:500 16px/1.4 var(--font);color:var(--ink)}
 .perk-strip b{color:var(--accent);font-weight:600}
 @media (max-width:560px){.perk-strip{margin:-20px -20px 0;padding:12px 20px;font-size:15px}}
+/* founding pricing */
+.tier .price-for{margin:-4px 0 0;font:500 16px/1.35 var(--font);color:var(--ink)}
+.tier .price-then{margin:0;font:400 15px/1.35 var(--font);color:var(--ink-2)}
+.tier .price-tax{margin:0 0 6px;font:400 13px/1.35 var(--font);color:var(--ink-3)}
+.soon{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:6px;border-radius:999px;text-box:trim-both cap alphabetic;font:600 10.5px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;vertical-align:1px;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)}
+@supports not (text-box:trim-both cap alphabetic){.soon{padding-top:1px}}
+/* early-access line above the plan card */
+.ea-line{margin:18px 0 0;font:400 17px/1.5 var(--font);color:var(--ink-2);max-width:60ch}
+@media (max-width:560px){.ea-line{font-size:15px}.tier .price-for{font-size:15px}}
 .btn.btn-sm{height:36px;padding:0 14px}
 .price small{font:400 15px/1 var(--font);color:var(--ink-3);letter-spacing:0;margin-left:6px}
 .feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
@@ -731,11 +741,15 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
   <div class="wrap">
     <span class="eyebrow">Pricing</span>
     <h2 class="h2">One plan to start with.</h2>
+    <p class="ea-line">Cadex is in early access. Some features are rolling out over the coming weeks.</p>
     <div class="price-card glass">
-      <p class="perk-strip"><b>Early access perk:</b> your first 7 days are free</p>
+      <p class="perk-strip"><b>7 days free trial</b></p>
       <div class="tier">
         <h3>Basic</h3>
-        <div class="price">C$149<small>/ month</small></div>
+        <div class="price">C$99<small>/ month</small></div>
+        <p class="price-for">for your first 6 months</p>
+        <p class="price-then">then C$149 / month</p>
+        <p class="price-tax">Plus taxes</p>
         <a class="btn btn-sm" href="#early">Get early access</a>
       </div>
       <ul class="feat">
@@ -743,10 +757,10 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
         <li>Built-in library of official map layers, legislation, policies and guidelines for BC, Alberta and federal government</li>
         <li>Ask anything about your project, get answers with sources</li>
         <li>Ask for spatial analysis and see the results on the map</li>
-        <li>Five ready-made workflows for common checks and paperwork</li>
-        <li>Draw and edit on the map and export any layer as KMZ, Shapefile or GeoJSON</li>
+        <li><span>Ready-made workflows for overlap and crossings checks, buffers and proximity, and constraints screening. Paperwork workflows <span class="soon">Coming soon</span></span></li>
+        <li><span>Draw on the map and export layers as KMZ or Shapefile. Shape editing and GeoJSON export <span class="soon">Coming soon</span></span></li>
         <li>Log calls, meetings and emails, linked to people and parcels</li>
-        <li>Export results, tables and communications to Excel or CSV, and drafts to Word or PDF</li>
+        <li><span>Export results to Excel or CSV, and drafts to Word or PDF. Communications export <span class="soon">Coming soon</span></span></li>
         <li>Cadex remembers each project’s details, and your preferences across all of them</li>
         <li>Includes 25 GB of project storage and standard monthly usage</li>
       </ul>
@@ -759,12 +773,12 @@ if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventL
   <div class="wrap">
     <div>
       <h2>Put Cadex on your current project.</h2>
-      <p>Questions first? Write to <a data-em="info|cadexai.ca" href="#">info [at] cadexai [dot] ca</a></p>
+      <p>Questions first? Write to <a data-em="support|cadexai.ca" href="#">support [at] cadexai [dot] ca</a></p>
     </div>
     <div class="early" id="early" data-endpoint="https://script.google.com/macros/s/AKfycbyBcbWQqCDYZlUrBkjJ34SB18j8EQN1XmjPRxTRNm0NNZVyphH8knY2CgthmSXX4RjGLQ/exec">
       <div class="early-step" data-step="1">
         <h3>Get early access</h3>
-        <p class="early-sub">Cadex is opening to a small first group. Leave your email and we will be in touch when Cadex is ready for your project.</p>
+        <p class="early-sub">Cadex is opening to a small first group. Founding members pay C$99 a month for their first 6 months. Leave your email and we’ll be in touch when Cadex is ready for your project.</p>
         <form class="early-form" id="early-form" novalidate>
           <label class="vh" for="early-email">Work email</label>
           <input class="inp" id="early-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
